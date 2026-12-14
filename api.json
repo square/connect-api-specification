@@ -146,7 +146,7 @@
             "name": "Square-Version",
             "description": "Square Connect API versions",
             "schema": {
-              "default": "2026-11-18"
+              "default": "2026-12-16"
             }
           }
         ],
@@ -1004,11 +1004,61 @@
       "ApplicationType": {
         "type": "string",
         "enum": [
-          "TERMINAL_API"
+          "SQUARE_POS",
+          "RETAIL",
+          "RESTAURANT",
+          "INVOICES",
+          "APPOINTMENTS",
+          "KDS",
+          "TERMINAL_API",
+          "READER_SDK",
+          "FNB_KIOSK",
+          "KIOSK",
+          "SQUID_KIOSK"
         ],
         "x-enum-elements": [
           {
+            "name": "SQUARE_POS",
+            "description": ""
+          },
+          {
+            "name": "RETAIL",
+            "description": ""
+          },
+          {
+            "name": "RESTAURANT",
+            "description": ""
+          },
+          {
+            "name": "INVOICES",
+            "description": ""
+          },
+          {
+            "name": "APPOINTMENTS",
+            "description": ""
+          },
+          {
+            "name": "KDS",
+            "description": ""
+          },
+          {
             "name": "TERMINAL_API",
+            "description": ""
+          },
+          {
+            "name": "READER_SDK",
+            "description": ""
+          },
+          {
+            "name": "FNB_KIOSK",
+            "description": ""
+          },
+          {
+            "name": "KIOSK",
+            "description": ""
+          },
+          {
+            "name": "SQUID_KIOSK",
             "description": ""
           }
         ],
@@ -23061,7 +23111,12 @@
         "type": "string",
         "enum": [
           "TERMINAL",
-          "HANDHELD"
+          "REGISTER",
+          "IOS",
+          "ANDROID",
+          "HANDHELD",
+          "KIOSK",
+          "SOLO_STATION"
         ],
         "x-enum-elements": [
           {
@@ -23069,7 +23124,27 @@
             "description": ""
           },
           {
+            "name": "REGISTER",
+            "description": ""
+          },
+          {
+            "name": "IOS",
+            "description": ""
+          },
+          {
+            "name": "ANDROID",
+            "description": ""
+          },
+          {
             "name": "HANDHELD",
+            "description": ""
+          },
+          {
+            "name": "KIOSK",
+            "description": ""
+          },
+          {
+            "name": "SOLO_STATION",
             "description": ""
           }
         ],
@@ -68293,7 +68368,7 @@
         ],
         "summary": "ListDevices",
         "operationId": "ListDevices",
-        "description": "List devices associated with the merchant. Currently, only Terminal API\ndevices are supported.",
+        "description": "Lists POS devices associated with the merchant. With Square API version\n2026-12-16 or later, results include Android, iOS, Square Register, Square Terminal,\nSquare Handheld, Kiosk, and Solo Station devices, regardless of the running application.\nPeripheral devices are excluded. A location filter matches a host's active application\nsession location, so hosts without a matching active application session are omitted from\nlocation-filtered results. Earlier API versions return only Square Terminal\nand Square Handheld devices running Terminal API.",
         "x-release-status": "BETA",
         "security": [
           {
@@ -68355,6 +68430,9 @@
         "x-endpoint-errors": [
           {
             "error-code": "BAD_REQUEST"
+          },
+          {
+            "error-code": "FORBIDDEN"
           }
         ]
       }
@@ -80874,7 +80952,7 @@
       "name": "version",
       "optional": true,
       "env": "VERSION",
-      "type": "literal\u003c\"2026-11-18\"\u003e"
+      "type": "literal\u003c\"2026-12-16\"\u003e"
     }
   ]
 }
